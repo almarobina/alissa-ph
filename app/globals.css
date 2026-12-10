@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbfaf7;
+  --ink: #14213d;
+  --ai: #1f3a6b;
+  --shu: #cf3a24;
+  --line: #e4e0d6;
+  --card: #ffffff;
+  --mute: #5a6378;
+  --ok: #1d7a4c;
+  --okbg: #e3f5ec;
+  --badbg: #fbe7e3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1525;
+    --ink: #eef1f7;
+    --ai: #9db8ea;
+    --shu: #ff6f58;
+    --line: #27324b;
+    --card: #162039;
+    --mute: #9aa6bf;
+    --ok: #5fd39a;
+    --okbg: #123a2a;
+    --badbg: #3d1a16;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ai: var(--ai);
+  --color-shu: var(--shu);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-mute: var(--mute);
+  --color-ok: var(--ok);
+  --color-okbg: var(--okbg);
+  --color-badbg: var(--badbg);
+  --font-sans: var(--font-gothic), system-ui, sans-serif;
+  --font-jp: var(--font-mincho), "Hiragino Mincho ProN", serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Flashcard flip */
+.perspective { perspective: 1000px; }
+.flipcard { transform-style: preserve-3d; transition: transform 0.5s; }
+.flipcard.flipped { transform: rotateY(180deg); }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face-back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

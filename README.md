@@ -1,0 +1,111 @@
+# Alissa PH
+
+*Matuto ng wika bago umalis.* Ang pangalan ay galing sa "alis sa PH": para sa mga Pinoy na papuntang abroad.
+
+Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog. Gawa sa **Next.js 15 (App Router) + TypeScript + Tailwind CSS v4**.
+
+## Laman
+
+- **Si Alissa**: ang mascot at gabay ng app (flight attendant na may pakpak). Siya ang bumabati sa home page,
+  nagbibigay ng payo bago ang bawat usapan, at nagsasabi ng "Tama!" o "Subukan ulit".
+- **Hiragana** at **Katakana**: tig-46 na letra
+- **Chart**: pindutin para marinig ang tunog at makita ang halimbawang salita
+- **Flashcards**: pumili ng hanay, baliktarin ang card, markahan kung "Alam ko na"
+- **Quiz**: 10 tanong, Kana → Romaji o Romaji → Kana
+- **Progress**: naka-save sa browser (localStorage), hiwalay para sa Hiragana at Katakana
+- **Usapan** (conversation practice): 9 scripted na usapan para sa mga papuntang Japan
+  (unang araw sa trabaho, konbini, caregiving, ospital, tren, city hall, bangko,
+  paghahanap ng apartment, restawran). Naka-grupo sila sa **Trabaho**, **Pang-araw-araw**,
+  **Opisina at serbisyo** at **Kalusugan**. Binabasa ng app ang linya ng kausap,
+  tapos ikaw ang magsasalita. Pinapakinggan ka gamit ang SpeechRecognition (`ja-JP`) at
+  "Tama! 🎉" kapag 70% o higit pa ang pagkakahawig. May "Laktawan" kung ayaw gumana ng mic.
+  Sa Chrome/Edge lang gumagana ang voice; sa ibang browser (hal. Firefox) may button na lang.
+- **Leaderboard** (`/leaderboard`): Google login gamit ang Supabase, may palayaw, lingguhan (reset tuwing Lunes)
+  at all-time na ranking. XP: 10 bawat linyang "Tama!" sa Usapan gamit ang mic, +20 kapag perpekto,
+  1 bawat tamang sagot sa Quiz. Hanggang 500 XP bawat araw (binabantayan ng database).
+- **Tunog**: Web Speech API (`ja-JP`), libre at walang API key
+
+## Tungkol sa voice practice
+
+- Kailangan ng **Chrome** (o Edge) at internet, dahil ang speech recognition ng Chrome ay pinoproseso online.
+- I-allow ang mikropono kapag nagtanong ang browser.
+- Gumagana lang ang mic sa `localhost` o sa `https://` na site (hal. Vercel).
+
+## I-setup ang leaderboard (Supabase)
+
+Gagana ang app kahit wala ito; nakatago lang ang login at leaderboard.
+
+1. Gumawa ng libreng project sa [supabase.com](https://supabase.com).
+2. **Database:** sa Supabase, buksan ang **SQL Editor → New query**, i-paste ang laman ng
+   [`supabase/schema.sql`](supabase/schema.sql), tapos **Run**.
+3. **Google login:**
+   1. Sa [Google Cloud Console](https://console.cloud.google.com/apis/credentials), gumawa ng
+      **OAuth client ID** (type: Web application).
+   2. Sa *Authorized redirect URIs*, ilagay ang `https://<project-mo>.supabase.co/auth/v1/callback`.
+   3. Sa Supabase: **Authentication → Sign In / Providers → Google**, i-enable at i-paste ang Client ID at Secret.
+4. **Mga URL:** sa Supabase **Authentication → URL Configuration**:
+   - *Site URL*: ang live site mo (hal. `https://alissa-ph.vercel.app`)
+   - *Redirect URLs*: idagdag ang `http://localhost:3000/**` at `https://alissa-ph.vercel.app/**`
+5. **Keys:** kopyahin ang `.env.example` bilang `.env.local` at ilagay ang Project URL at anon/publishable key
+   (Supabase: **Project Settings → API**). Sa Vercel, ilagay din ang dalawang ito sa
+   **Settings → Environment Variables**.
+
+Ang anon key ay ligtas ilagay sa browser; ang database ay binabantayan ng Row Level Security
+at ng `add_xp()` function. Huwag kailanman ilagay ang **service_role** key sa app.
+
+## Patakbuhin
+
+Kailangan ang Node.js 18.18 o mas bago (mas maganda kung 20+).
+
+```bash
+npm install
+npm run dev
+```
+
+Buksan ang http://localhost:3000
+
+## I-deploy (libre)
+
+1. I-push sa GitHub.
+2. Pumunta sa vercel.com, i-import ang repo, tapos pindutin ang **Deploy**.
+
+## Ayos ng files
+
+```
+app/
+  layout.tsx          fonts at metadata
+  page.tsx            home: pili ng aralin
+  japanese/
+    [script]/page.tsx /japanese/hiragana at /japanese/katakana
+    usapan/page.tsx   /japanese/usapan (conversation practice)
+  leaderboard/page.tsx /leaderboard (para sa lahat ng wika)
+  (sa susunod: korean/hangul, korean/usapan)
+components/
+  Lesson.tsx          tabs + progress bar
+  KanaChart.tsx       chart
+  Flashcards.tsx      flashcards
+  Quiz.tsx            quiz
+  RowPicker.tsx       pagpili ng hanay
+  UsapanList.tsx      listahan ng mga usapan
+  UsapanPractice.tsx  chat-style na practice screen (mic, tama/mali, laktawan)
+  AuthProvider.tsx    login (Google), palayaw at pagdagdag ng XP
+  AccountBar.tsx      login/logout button at form ng palayaw
+  Leaderboard.tsx     lingguhan at all-time na ranking
+  Alissa.tsx          mascot: AlissaAvatar, AlissaFull at AlissaSays (speech bubble)
+data/kana.ts          lahat ng letra at halimbawang salita
+data/usapan.ts        mga grupo (GRUPO) at mga usapan: kana, romaji, Tagalog (at kanji na alternatibo)
+lib/speak.ts          text-to-speech (may onEnd callback para sa usapan)
+lib/useSpeechRecognition.ts  pakikinig sa mic (SpeechRecognition, ja-JP)
+lib/match.ts          pagkumpara ng narinig sa tamang sagot (kanji → kana, 70% pasado)
+lib/supabase.ts       Supabase client (galing sa .env.local)
+supabase/schema.sql   database: profiles, xp_events, add_xp(), leaderboard()
+public/alissa/        larawan ni Alissa (buo at mukha lang)
+lib/useKnown.ts       progress sa localStorage
+```
+
+## Puwedeng idagdag sa susunod
+
+- Dakuten (が, ざ, だ, ば, ぱ) at combo (きゃ, しゅ)
+- Mas maraming usapan (post office, botika, dentista, pakikipag-usap sa kapitbahay)
+- N5 Kanji
+- I-save din sa cloud ang "kabisado" na progress (nasa localStorage pa ngayon)
