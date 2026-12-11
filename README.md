@@ -19,6 +19,10 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
 - **Grammar** (`/japanese/grammar`): 11 aralin na Tagalog ang paliwanag (です, の, これ/ここ, ます, ました,
   を・に・で, い/な-adjective, あります/います, 〜たい, 〜てください, 〜てもいいですか). Bawat isa ay may
   pattern, halimbawang may 🔊, payo ni Alissa, at 5-tanong na quiz (pasado sa 4/5; 2 XP bawat tama, +5 kapag perpekto).
+- **Mock Test** (`/japanese/mock-test`): 20-tanong na ensayo na parang JFT-Basic / JLPT N5, 20 minuto.
+  Apat na bahagi (Moji at Bokabularyo, Usapan at Pahayag, Pakikinig gamit ang 🔊, Pagbasa ng karatula/memo/menu),
+  5 tanong bawat isa na random mula sa 40. Walang sagot na ipinapakita hangga't hindi tapos; pagkatapos, iskor bawat
+  bahagi at paliwanag sa bawat tanong. Pasado sa 80% (16/20). 2 XP bawat tama, +10 kapag pasado.
 - **Usapan** (conversation practice): 9 scripted na usapan para sa mga papuntang Japan
   (unang araw sa trabaho, konbini, caregiving, ospital, tren, city hall, bangko,
   paghahanap ng apartment, restawran). Naka-grupo sila sa **Trabaho**, **Pang-araw-araw**,
@@ -29,7 +33,7 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
 - **Leaderboard** (`/leaderboard`): Google login gamit ang Supabase, may palayaw, lingguhan (reset tuwing Lunes)
   at all-time na ranking. XP: 10 bawat linyang "Tama!" sa Usapan gamit ang mic, +20 kapag perpekto,
   2 bawat salita sa Bokabularyo (+5 kapag perpekto ang round), 2 bawat tama sa Grammar quiz (+5),
-  1 bawat tamang sagot sa Quiz. Hanggang 500 XP bawat araw (binabantayan ng database).
+  2 bawat tama sa Mock Test (+10 kapag pasado), 1 bawat tamang sagot sa Quiz. Hanggang 500 XP bawat araw (binabantayan ng database).
 - **Tunog**: Web Speech API (`ja-JP`), libre at walang API key
 
 ## Tungkol sa voice practice
@@ -86,6 +90,7 @@ app/
     [script]/page.tsx /japanese/hiragana at /japanese/katakana
     bokabularyo/page.tsx /japanese/bokabularyo
     grammar/page.tsx  /japanese/grammar
+    mock-test/page.tsx /japanese/mock-test
     usapan/page.tsx   /japanese/usapan (conversation practice)
   leaderboard/page.tsx /leaderboard (para sa lahat ng wika)
   (sa susunod: korean/hangul, korean/usapan)
@@ -97,6 +102,7 @@ components/
   RowPicker.tsx       pagpili ng hanay
   Bokabularyo.tsx     mga paksa, Listahan at Flashcards
   Grammar.tsx         listahan ng aralin, aralin at quiz
+  MockTest.tsx        mock test: intro, timer, resulta at pagsusuri
   SalitaPractice.tsx  🎤 pagsasabi ng salita gamit ang mic + XP
   UsapanList.tsx      listahan ng mga usapan
   UsapanPractice.tsx  chat-style na practice screen (mic, tama/mali, laktawan)
@@ -106,6 +112,7 @@ components/
   Alissa.tsx          mascot: AlissaAvatar, AlissaFull at AlissaSays (speech bubble)
 data/kana.ts          lahat ng letra at halimbawang salita
 data/grammar.ts       11 aralin: paliwanag, halimbawa at quiz
+data/mocktest.ts      40 tanong sa 4 na bahagi (SEKSYON) para sa mock test
 data/bokabularyo.ts   10 paksa ng salitang N5 (kana, kanji, romaji, Tagalog)
 data/usapan.ts        mga grupo (GRUPO) at mga usapan: kana, romaji, Tagalog (at kanji na alternatibo)
 lib/speak.ts          text-to-speech (may onEnd callback para sa usapan)

@@ -8,6 +8,7 @@ const lessons = [
   { href: "/japanese/bokabularyo", kana: "語", title: "Bokabularyo", desc: "125 na salitang N5: pagbati, numero, trabaho, katawan at iba pa. Sabihin gamit ang mic!" },
   { href: "/japanese/grammar", kana: "文", title: "Grammar", desc: "11 maiikling aralin na Tagalog ang paliwanag: です, ます, mga particle, 〜てください at iba pa." },
   { href: "/japanese/usapan", kana: "話", title: "Usapan", desc: "Mag-ensayo magsalita: sa trabaho, konbini, ospital, tren, city hall at iba pa." },
+  { href: "/japanese/mock-test", kana: "試", title: "Mock Test", desc: "20 tanong na parang JFT-Basic / N5: bokabularyo, usapan, pakikinig at pagbasa. May timer!" },
   { href: "/leaderboard", kana: "🏆", title: "Leaderboard", desc: "Ikumpara ang XP mo sa ibang kabayan. Sino ang pinakamagaling magsalita?" },
 ];
 
@@ -32,7 +33,7 @@ export default function Home() {
           <Link
             key={l.href}
             href={l.href}
-            className={`group rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ai`}
+            className="group rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ai sm:odd:last:col-span-2"
           >
             <span className="font-jp text-7xl leading-none text-shu">{l.kana}</span>
             <h2 className="mt-3 text-2xl font-bold">{l.title}</h2>
