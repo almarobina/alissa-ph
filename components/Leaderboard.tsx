@@ -109,7 +109,8 @@ export default function Leaderboard() {
           <li>🎤 <b>10 XP</b> bawat linya sa Usapan na &quot;Tama!&quot; gamit ang mic</li>
           <li>⭐ <b>+20 XP</b> bonus kapag perpekto ang buong usapan (walang laktaw)</li>
           <li>🗣️ <b>2 XP</b> bawat salita sa Bokabularyo na nasabi nang tama (+5 kapag perpekto ang round)</li>
-          <li>✏️ <b>1 XP</b> bawat tamang sagot sa Quiz</li>
+          <li>📖 <b>2 XP</b> bawat tamang sagot sa quiz ng Grammar (+5 kapag perpekto)</li>
+          <li>✏️ <b>1 XP</b> bawat tamang sagot sa Quiz ng Hiragana/Katakana</li>
           <li className="text-mute">Hanggang 500 XP bawat araw.</li>
         </ul>
         <Link href="/japanese/usapan" className="mt-3 inline-block font-bold text-ai hover:underline">
