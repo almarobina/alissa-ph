@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountButton, PalayawPrompt } from "./AccountBar";
 import { AlissaAvatar } from "./Alissa";
-import { IconChat, IconHome, IconPlane, IconTrophy, IconUser } from "./icons";
+import { IconChat, IconHome, IconTest, IconTrophy, IconUser } from "./icons";
 
 const NAV = [
   { href: "/", label: "Home", Icon: IconHome, match: (p: string) => p === "/" },
   { href: "/japanese/usapan", label: "Usapan", Icon: IconChat, match: (p: string) => p.startsWith("/japanese/usapan") },
-  { href: "/japanese/mock-test", label: "Alis Na!", Icon: IconPlane, match: (p: string) => p.startsWith("/japanese/mock-test"), big: true },
+  { href: "/japanese/mock-test", label: "Test", Icon: IconTest, match: (p: string) => p.startsWith("/japanese/mock-test"), big: true },
   { href: "/leaderboard", label: "Ranking", Icon: IconTrophy, match: (p: string) => p.startsWith("/leaderboard") },
   { href: "/profile", label: "Profile", Icon: IconUser, match: (p: string) => p.startsWith("/profile") },
 ];
@@ -70,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         active ? "bg-shu shadow-shu/40" : "bg-gradient-to-br from-shu to-[#ff9a5c] shadow-shu/30"
                       }`}
                     >
-                      <Icon className="h-6 w-6 -rotate-12" />
+                      <Icon className="h-6 w-6" />
                     </span>
                   ) : (
                     <Icon className={`h-6 w-6 ${active ? "scale-110" : ""} transition`} />

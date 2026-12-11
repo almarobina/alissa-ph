@@ -20,7 +20,7 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
   を・に・で, い/な-adjective, あります/います, 〜たい, 〜てください, 〜てもいいですか). Bawat isa ay may
   pattern, halimbawang may 🔊, payo ni Alissa, at 5-tanong na quiz (pasado sa 4/5; 2 XP bawat tama, +5 kapag perpekto).
 - **Itsura**: dark navy na theme na para sa phone. May top bar (Alissa PH + login) at bottom nav
-  (Home, Usapan, ✈️ Alis Na! para sa Mock Test, Ranking, Profile). Sa desktop, nasa top bar ang menu.
+  (Home, Usapan, Test (Mock Test), Ranking, Profile). Sa desktop, nasa top bar ang menu.
   Sa home, may progress bar ang bawat card at may "Korean · Malapit na" na tab.
 - **Profile** (`/profile`): login/logout at progress sa Hiragana, Katakana, Bokabularyo, Grammar at Mock Test.
 - **Mock Test** (`/japanese/mock-test`): 20-tanong na ensayo na parang JFT-Basic / JLPT N5, 20 minuto.

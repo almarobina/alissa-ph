@@ -60,10 +60,10 @@ export default function Home() {
           role="tab"
           aria-selected="false"
           aria-disabled="true"
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-2 text-sm text-mute sm:text-base"
+          className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-1 text-sm text-mute sm:gap-2 sm:text-base"
         >
           <span aria-hidden>🇰🇷</span> Korean
-          <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
+          <span className="whitespace-nowrap rounded-full bg-gold/15 px-1.5 py-0.5 text-[9px] sm:px-2 sm:text-[10px] font-bold uppercase tracking-wide text-gold">
             Malapit na
           </span>
         </span>
