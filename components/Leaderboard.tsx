@@ -108,6 +108,7 @@ export default function Leaderboard() {
         <ul className="mt-2 space-y-1">
           <li>🎤 <b>10 XP</b> bawat linya sa Usapan na &quot;Tama!&quot; gamit ang mic</li>
           <li>⭐ <b>+20 XP</b> bonus kapag perpekto ang buong usapan (walang laktaw)</li>
+          <li>🗣️ <b>2 XP</b> bawat salita sa Bokabularyo na nasabi nang tama (+5 kapag perpekto ang round)</li>
           <li>✏️ <b>1 XP</b> bawat tamang sagot sa Quiz</li>
           <li className="text-mute">Hanggang 500 XP bawat araw.</li>
         </ul>

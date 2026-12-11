@@ -5,8 +5,9 @@ import AccountBar from "@/components/AccountBar";
 const lessons = [
   { href: "/japanese/hiragana", kana: "あ", title: "Hiragana", desc: "Ang pangunahing letra ng Japanese. Dito ka magsimula." },
   { href: "/japanese/katakana", kana: "ア", title: "Katakana", desc: "Para sa mga hiram na salita tulad ng コーヒー (kape) at テレビ (TV)." },
+  { href: "/japanese/bokabularyo", kana: "語", title: "Bokabularyo", desc: "125 na salitang N5: pagbati, numero, trabaho, katawan at iba pa. Sabihin gamit ang mic!" },
   { href: "/japanese/usapan", kana: "話", title: "Usapan", desc: "Mag-ensayo magsalita: sa trabaho, konbini, ospital, tren, city hall at iba pa." },
-  { href: "/leaderboard", kana: "🏆", title: "Leaderboard", desc: "Ikumpara ang XP mo sa ibang kabayan. Sino ang pinakamagaling magsalita?" },
+  { href: "/leaderboard", kana: "🏆", title: "Leaderboard", desc: "Ikumpara ang XP mo sa ibang kabayan. Sino ang pinakamagaling magsalita?", wide: true },
 ];
 
 export default function Home() {
@@ -30,7 +31,7 @@ export default function Home() {
           <Link
             key={l.href}
             href={l.href}
-            className="group rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ai"
+            className={`group rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ai ${"wide" in l ? "sm:col-span-2" : ""}`}
           >
             <span className="font-jp text-7xl leading-none text-shu">{l.kana}</span>
             <h2 className="mt-3 text-2xl font-bold">{l.title}</h2>

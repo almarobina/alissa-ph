@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
 
-type XpSource = "usapan" | "quiz";
+export type XpSource = "usapan" | "quiz" | "salita" | "grammar" | "test";
 
 type Auth = {
   /** true kapag naka-setup ang Supabase (may env vars). */

@@ -1,11 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Script } from "@/data/kana";
 
-/** Listahan ng mga letrang kabisado na, naka-save sa localStorage. */
-export function useKnown(script: Script) {
-  const key = `known-${script}`;
+/** Listahan ng kabisado na (letra o salita), naka-save sa localStorage. Hal. useKnown("hiragana"), useKnown("salita"). */
+export function useKnown(name: string) {
+  const key = `known-${name}`;
   const [known, setKnown] = useState<Set<string>>(new Set());
 
   useEffect(() => {

@@ -13,6 +13,9 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
 - **Flashcards**: pumili ng hanay, baliktarin ang card, markahan kung "Alam ko na"
 - **Quiz**: 10 tanong, Kana → Romaji o Romaji → Kana
 - **Progress**: naka-save sa browser (localStorage), hiwalay para sa Hiragana at Katakana
+- **Bokabularyo** (`/japanese/bokabularyo`): 125 na salitang N5 sa 10 paksa (pagbati, numero, oras, pamilya,
+  pagkain, katawan, trabaho, lugar, pandiwa, pang-uri). May Listahan na may 🔊, Flashcards, at 🎤 Magsalita
+  (10 salita bawat round, 2 XP bawat tama, +5 kapag perpekto).
 - **Usapan** (conversation practice): 9 scripted na usapan para sa mga papuntang Japan
   (unang araw sa trabaho, konbini, caregiving, ospital, tren, city hall, bangko,
   paghahanap ng apartment, restawran). Naka-grupo sila sa **Trabaho**, **Pang-araw-araw**,
@@ -22,6 +25,7 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
   Sa Chrome/Edge lang gumagana ang voice; sa ibang browser (hal. Firefox) may button na lang.
 - **Leaderboard** (`/leaderboard`): Google login gamit ang Supabase, may palayaw, lingguhan (reset tuwing Lunes)
   at all-time na ranking. XP: 10 bawat linyang "Tama!" sa Usapan gamit ang mic, +20 kapag perpekto,
+  2 bawat salita sa Bokabularyo (+5 kapag perpekto ang round),
   1 bawat tamang sagot sa Quiz. Hanggang 500 XP bawat araw (binabantayan ng database).
 - **Tunog**: Web Speech API (`ja-JP`), libre at walang API key
 
@@ -77,6 +81,7 @@ app/
   page.tsx            home: pili ng aralin
   japanese/
     [script]/page.tsx /japanese/hiragana at /japanese/katakana
+    bokabularyo/page.tsx /japanese/bokabularyo
     usapan/page.tsx   /japanese/usapan (conversation practice)
   leaderboard/page.tsx /leaderboard (para sa lahat ng wika)
   (sa susunod: korean/hangul, korean/usapan)
@@ -86,6 +91,8 @@ components/
   Flashcards.tsx      flashcards
   Quiz.tsx            quiz
   RowPicker.tsx       pagpili ng hanay
+  Bokabularyo.tsx     mga paksa, Listahan at Flashcards
+  SalitaPractice.tsx  🎤 pagsasabi ng salita gamit ang mic + XP
   UsapanList.tsx      listahan ng mga usapan
   UsapanPractice.tsx  chat-style na practice screen (mic, tama/mali, laktawan)
   AuthProvider.tsx    login (Google), palayaw at pagdagdag ng XP
@@ -93,6 +100,7 @@ components/
   Leaderboard.tsx     lingguhan at all-time na ranking
   Alissa.tsx          mascot: AlissaAvatar, AlissaFull at AlissaSays (speech bubble)
 data/kana.ts          lahat ng letra at halimbawang salita
+data/bokabularyo.ts   10 paksa ng salitang N5 (kana, kanji, romaji, Tagalog)
 data/usapan.ts        mga grupo (GRUPO) at mga usapan: kana, romaji, Tagalog (at kanji na alternatibo)
 lib/speak.ts          text-to-speech (may onEnd callback para sa usapan)
 lib/useSpeechRecognition.ts  pakikinig sa mic (SpeechRecognition, ja-JP)

@@ -30,11 +30,16 @@ create policy "profile: baguhin ang sarili" on public.profiles
 create table if not exists public.xp_events (
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
-  source text not null check (source in ('usapan', 'quiz')),
+  source text not null,
   ref text not null check (char_length(ref) <= 40),
   points int not null check (points between 0 and 100),
   created_at timestamptz not null default now()
 );
+
+-- Mga uri ng XP. Nasa hiwalay na constraint para madaling dagdagan (ligtas patakbuhin ulit).
+alter table public.xp_events drop constraint if exists xp_events_source_check;
+alter table public.xp_events add constraint xp_events_source_check
+  check (source in ('usapan', 'quiz', 'salita', 'grammar', 'test'));
 
 create index if not exists xp_events_user_time on public.xp_events (user_id, created_at);
 create index if not exists xp_events_time on public.xp_events (created_at);
@@ -54,7 +59,8 @@ grant select, insert, update on public.profiles to authenticated;
 grant select on public.xp_events to authenticated;
 
 -- ───────────── add_xp: nagdadagdag ng XP na may limitasyon ─────────────
--- Usapan: hanggang 100 bawat beses. Quiz: hanggang 10. Lahat: hanggang 500 bawat araw (oras sa Pilipinas).
+-- Maximum bawat beses: usapan 100, quiz 10, salita 30, grammar 20, test 100.
+-- Lahat: hanggang 500 bawat araw (oras sa Pilipinas).
 create or replace function public.add_xp(p_source text, p_ref text, p_points int)
 returns int
 language plpgsql
@@ -71,7 +77,14 @@ begin
     raise exception 'Kailangang naka-login';
   end if;
 
-  max_points := case p_source when 'usapan' then 100 when 'quiz' then 10 else null end;
+  max_points := case p_source
+    when 'usapan' then 100
+    when 'quiz' then 10
+    when 'salita' then 30
+    when 'grammar' then 20
+    when 'test' then 100
+    else null
+  end;
   if max_points is null then
     raise exception 'Maling source: %', p_source;
   end if;
