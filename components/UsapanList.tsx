@@ -5,7 +5,6 @@ import { useState } from "react";
 import { GRUPO, USAPAN } from "@/data/usapan";
 import UsapanPractice from "./UsapanPractice";
 import { AlissaSays } from "./Alissa";
-import AccountBar from "./AccountBar";
 
 export default function UsapanList() {
   const [selected, setSelected] = useState<string | null>(null);
@@ -15,7 +14,6 @@ export default function UsapanList() {
     <main className="mx-auto max-w-2xl px-4 py-6 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="text-sm font-bold text-ai hover:underline">← Lahat ng aralin</Link>
-        {!usapan && <AccountBar />}
       </div>
 
       {usapan ? (

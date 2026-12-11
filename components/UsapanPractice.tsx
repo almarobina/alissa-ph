@@ -187,7 +187,7 @@ export default function UsapanPractice({ usapan, onBack }: { usapan: Usapan; onB
         <div ref={bottomRef} />
       </div>
 
-      <div className="sticky bottom-0 -mx-4 border-t border-line bg-bg/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+      <div className="sticky bottom-16 z-20 -mx-4 sm:bottom-0 border-t border-line bg-bg/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
         {done ? (
           <div className="text-center">
             <AlissaSays tone={okCount === myLines ? "ok" : "normal"}>

@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PER_SEKSYON, SEKSYON, TANONG, type TestTanong } from "@/data/mocktest";
 import { shuffle } from "@/data/kana";
 import { hush, say } from "@/lib/speak";
-import AccountBar from "./AccountBar";
 import { AlissaSays } from "./Alissa";
 import { useAuth } from "./AuthProvider";
 
@@ -96,7 +95,6 @@ export default function MockTest() {
         <Link href="/" className="text-sm font-bold text-ai hover:underline">
           ← Lahat ng aralin
         </Link>
-        {!running && <AccountBar />}
       </div>
 
       {!qs ? (
@@ -150,7 +148,7 @@ function Intro({ best, onStart }: { best: number | null; onStart: () => void }) 
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {SEKSYON.map((s, i) => (
             <li key={s.id} className="flex items-center gap-3 rounded-xl border border-line bg-bg px-3 py-2">
-              <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-ai text-sm font-bold text-white">
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-ai text-sm font-bold text-bg">
                 {i + 1}
               </span>
               <span>
@@ -217,7 +215,7 @@ function Pagsusulit({
 
   return (
     <div className="mt-3">
-      <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur sm:-mx-8 sm:px-8">
+      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur sm:-mx-8 sm:px-8">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="font-bold">
             Tanong {qi + 1} / {qs.length}

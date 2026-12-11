@@ -6,7 +6,6 @@ import { PAKSA, type Paksa } from "@/data/bokabularyo";
 import { shuffle } from "@/data/kana";
 import { say } from "@/lib/speak";
 import { useKnown } from "@/lib/useKnown";
-import AccountBar from "./AccountBar";
 import { AlissaSays } from "./Alissa";
 import SalitaPractice from "./SalitaPractice";
 
@@ -33,7 +32,6 @@ export default function Bokabularyo() {
         ) : (
           <Link href="/" className="text-sm font-bold text-ai hover:underline">← Lahat ng aralin</Link>
         )}
-        {!paksa && <AccountBar />}
       </div>
 
       {paksa ? (

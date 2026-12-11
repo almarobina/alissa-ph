@@ -6,7 +6,6 @@ import { ARALIN, type Aralin } from "@/data/grammar";
 import { shuffle } from "@/data/kana";
 import { say } from "@/lib/speak";
 import { useKnown } from "@/lib/useKnown";
-import AccountBar from "./AccountBar";
 import { AlissaSays } from "./Alissa";
 import { useAuth } from "./AuthProvider";
 
@@ -38,7 +37,6 @@ export default function Grammar() {
         ) : (
           <Link href="/" className="text-sm font-bold text-ai hover:underline">← Lahat ng aralin</Link>
         )}
-        {!aralin && <AccountBar />}
       </div>
 
       {aralin ? (

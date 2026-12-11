@@ -19,6 +19,10 @@ Web app para matuto ng Japanese (at Korean sa susunod), may paliwanag sa Tagalog
 - **Grammar** (`/japanese/grammar`): 11 aralin na Tagalog ang paliwanag (です, の, これ/ここ, ます, ました,
   を・に・で, い/な-adjective, あります/います, 〜たい, 〜てください, 〜てもいいですか). Bawat isa ay may
   pattern, halimbawang may 🔊, payo ni Alissa, at 5-tanong na quiz (pasado sa 4/5; 2 XP bawat tama, +5 kapag perpekto).
+- **Itsura**: dark navy na theme na para sa phone. May top bar (Alissa PH + login) at bottom nav
+  (Home, Usapan, ✈️ Alis Na! para sa Mock Test, Ranking, Profile). Sa desktop, nasa top bar ang menu.
+  Sa home, may progress bar ang bawat card at may "Korean · Malapit na" na tab.
+- **Profile** (`/profile`): login/logout at progress sa Hiragana, Katakana, Bokabularyo, Grammar at Mock Test.
 - **Mock Test** (`/japanese/mock-test`): 20-tanong na ensayo na parang JFT-Basic / JLPT N5, 20 minuto.
   Apat na bahagi (Moji at Bokabularyo, Usapan at Pahayag, Pakikinig gamit ang 🔊, Pagbasa ng karatula/memo/menu),
   5 tanong bawat isa na random mula sa 40. Walang sagot na ipinapakita hangga't hindi tapos; pagkatapos, iskor bawat
@@ -92,6 +96,7 @@ app/
     grammar/page.tsx  /japanese/grammar
     mock-test/page.tsx /japanese/mock-test
     usapan/page.tsx   /japanese/usapan (conversation practice)
+  profile/page.tsx    /profile (login at progress)
   leaderboard/page.tsx /leaderboard (para sa lahat ng wika)
   (sa susunod: korean/hangul, korean/usapan)
 components/
@@ -106,8 +111,12 @@ components/
   SalitaPractice.tsx  🎤 pagsasabi ng salita gamit ang mic + XP
   UsapanList.tsx      listahan ng mga usapan
   UsapanPractice.tsx  chat-style na practice screen (mic, tama/mali, laktawan)
+  AppShell.tsx        top bar, bottom nav at palayaw prompt (nasa layout)
+  CardProgress.tsx    progress bar sa home cards
+  Profile.tsx         profile page
+  icons.tsx           mga SVG icon (walang package)
   AuthProvider.tsx    login (Google), palayaw at pagdagdag ng XP
-  AccountBar.tsx      login/logout button at form ng palayaw
+  AccountBar.tsx      login button sa top bar at form ng palayaw
   Leaderboard.tsx     lingguhan at all-time na ranking
   Alissa.tsx          mascot: AlissaAvatar, AlissaFull at AlissaSays (speech bubble)
 data/kana.ts          lahat ng letra at halimbawang salita
@@ -115,6 +124,7 @@ data/grammar.ts       11 aralin: paliwanag, halimbawa at quiz
 data/mocktest.ts      40 tanong sa 4 na bahagi (SEKSYON) para sa mock test
 data/bokabularyo.ts   10 paksa ng salitang N5 (kana, kanji, romaji, Tagalog)
 data/usapan.ts        mga grupo (GRUPO) at mga usapan: kana, romaji, Tagalog (at kanji na alternatibo)
+lib/progress.ts       pagbasa ng progress mula sa localStorage (home at profile)
 lib/speak.ts          text-to-speech (may onEnd callback para sa usapan)
 lib/useSpeechRecognition.ts  pakikinig sa mic (SpeechRecognition, ja-JP)
 lib/match.ts          pagkumpara ng narinig sa tamang sagot (kanji → kana, 70% pasado)

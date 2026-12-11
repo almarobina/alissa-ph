@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
-import AccountBar from "./AccountBar";
 import { AlissaSays } from "./Alissa";
 
 type Row = { rank: number; palayaw: string; xp: number; is_me: boolean };
@@ -56,7 +55,6 @@ export default function Leaderboard() {
     <main className="mx-auto max-w-2xl px-4 py-6 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="text-sm font-bold text-ai hover:underline">← Lahat ng aralin</Link>
-        <AccountBar showLeaderboardLink={false} />
       </div>
 
       <h1 className="mt-4 text-3xl font-bold sm:text-4xl">🏆 Leaderboard</h1>

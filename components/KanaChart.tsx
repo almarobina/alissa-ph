@@ -51,7 +51,7 @@ export default function KanaChart({ script, known }: { script: Script; known: Se
         </section>
       ))}
 
-      <div className="sticky bottom-3 z-10 mt-2 min-h-16 rounded-xl border border-l-4 border-line border-l-shu bg-card px-4 py-3 shadow-lg">
+      <div className="sticky bottom-20 z-10 sm:bottom-3 mt-2 min-h-16 rounded-xl border border-l-4 border-line border-l-shu bg-card px-4 py-3 shadow-lg">
         {g ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-jp text-3xl text-shu">{g[0]}</span>

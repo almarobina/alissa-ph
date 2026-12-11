@@ -1,31 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fbfaf7;
-  --ink: #14213d;
-  --ai: #1f3a6b;
-  --shu: #cf3a24;
-  --line: #e4e0d6;
-  --card: #ffffff;
-  --mute: #5a6378;
-  --ok: #1d7a4c;
-  --okbg: #e3f5ec;
-  --badbg: #fbe7e3;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1525;
-    --ink: #eef1f7;
-    --ai: #9db8ea;
-    --shu: #ff6f58;
-    --line: #27324b;
-    --card: #162039;
-    --mute: #9aa6bf;
-    --ok: #5fd39a;
-    --okbg: #123a2a;
-    --badbg: #3d1a16;
-  }
+  color-scheme: dark;
+  --bg: #0a1324;
+  --ink: #eef2fa;
+  --ai: #8fb4ff;
+  --shu: #ff6b4a;
+  --gold: #ffc145;
+  --line: #233457;
+  --card: #12203b;
+  --mute: #9aa8c4;
+  --ok: #4fd59a;
+  --okbg: #11382b;
+  --badbg: #3d1a1d;
 }
 
 @theme inline {
@@ -36,6 +23,7 @@
   --color-line: var(--line);
   --color-card: var(--card);
   --color-mute: var(--mute);
+  --color-gold: var(--gold);
   --color-ok: var(--ok);
   --color-okbg: var(--okbg);
   --color-badbg: var(--badbg);
@@ -44,9 +32,17 @@
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(60rem 30rem at 50% -10rem, rgb(255 107 74 / 0.10), transparent 70%),
+    radial-gradient(50rem 40rem at 110% 30%, rgb(143 180 255 / 0.07), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Para hindi matakpan ng bottom nav sa phone */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 
 /* Flashcard flip */
 .perspective { perspective: 1000px; }
