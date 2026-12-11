@@ -32,7 +32,7 @@ export default function Lesson({ script }: { script: Script }) {
           </div>
           <div>
             <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{TITLE[script]} Aralin</h1>
-            <p className="text-sm text-mute">{total} na pangunahing letra, may tunog at quiz</p>
+            <p className="text-sm text-mute">{total} na letra: pangunahin, dakuten at combo</p>
           </div>
         </div>
         <div className="w-full max-w-[280px]">

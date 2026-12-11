@@ -29,7 +29,16 @@ export default function Quiz({ script, mark }: { script: Script; mark: (k: strin
     setQs(
       shuffle(pool)
         .slice(0, QUESTIONS)
-        .map((ans) => ({ ans, opts: shuffle([ans, ...shuffle(all.filter((x) => x.k !== ans.k)).slice(0, 3)]) }))
+        .map((ans) => {
+          // Mga maling pagpipilian: galing sa parehong seksyon (hal. combo sa combo), at iba ang romaji
+          // para walang dalawang tamang sagot (hal. じ at ぢ ay parehong "ji").
+          const others = (pool: Kana[]) => pool.filter((x) => x.k !== ans.k && x.r !== ans.r);
+          const same = others(all.filter((x) => x.sec === ans.sec));
+          const wrong = shuffle(same.length >= 3 ? same : others(all)).filter(
+            (x, i, arr) => arr.findIndex((y) => y.r === x.r) === i
+          );
+          return { ans, opts: shuffle([ans, ...wrong.slice(0, 3)]) };
+        })
     );
     setQi(0);
     setScore(0);
